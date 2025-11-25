@@ -11,10 +11,6 @@ from base.base_class import Base
 class Cart_page(Base):
     """Состав корзины и переход к оформлению заказа"""
 
-    def __init__(self, driver):
-        super().__init__(driver)
-        self.driver = driver
-
     # Locators (локаторы элементов)
 
     cart_product_1 = "//a[@class='item-title']"

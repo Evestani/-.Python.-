@@ -11,10 +11,6 @@ from base.base_class import Base
 class Product_page(Base):
     """Описание товара и добавление в корзину"""
 
-    def __init__(self, driver):
-        super().__init__(driver)
-        self.driver = driver
-
     # Locators (локаторы элементов)
 
     name_product_1 = "//h1[@class='product__title heading']"
@@ -58,13 +54,6 @@ class Product_page(Base):
         """Получение цены товара"""
         value_price_product_1 = self.get_price_product_1().text
         print(f"Get value price product 1: {value_price_product_1}")
-
-    def get_screenshot(self):
-        """Создание скриншота"""
-        now_date = datetime.datetime.now().strftime("%Y.%m.%d-%H.%M.%S")
-        name_screenshot = "screenshot " + now_date + ".png"
-        self.driver.save_screenshot(f"screen/{name_screenshot}")
-        print("Screenshot done")
 
     def click_add_cart(self):
         """Добавление в корзину"""

@@ -1,6 +1,6 @@
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
-from selenium.webdriver.chrome.service import Service
+from pathlib import Path
 
 from pages.cart_page import Cart_page
 from pages.order_page import Order_page
@@ -24,8 +24,13 @@ def test_buy_product_1(set_group):
              в себя открытие url страницы входа, выбор товара, добавление в корзину,
              подтверждение состава корзины, оформление заказа."""
 
+    # Отключение логирования
     options.add_experimental_option('excludeSwitches', ['enable-logging'])
-    service = Service('C:\\Users\\Svetlana\\PycharmProjects\\resource\\chromedriver.exe')
+    # Текущая директория скрипта
+    current_dir = Path(__file__).parent
+    # Путь к драйверу от корня проекта
+    service = Path(__file__).parent.parent / 'drivers' / 'chromedriver.exe'
+    # Инициализация драйвера
     driver = webdriver.Chrome(options=options)
 
     print("Start Test")

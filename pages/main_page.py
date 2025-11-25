@@ -10,10 +10,6 @@ class Main_page(Base):
 
     url = 'https://fitstars.shop//'
 
-    def __init__(self, driver):
-        super().__init__(driver)
-        self.driver = driver
-
     # Locators (локаторы элементов)
 
     main_word = "//div[@class='h2 special-products__title heading']"

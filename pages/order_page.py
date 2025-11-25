@@ -12,10 +12,6 @@ from base.base_class import Base
 class Order_page(Base):
     """Оформление и подтверждение заказа"""
 
-    def __init__(self, driver):
-        super().__init__(driver)
-        self.driver = driver
-
     # Locators (локаторы элементов)
 
     order_product_1 = "//div[@class='co-basket_item-description']"
